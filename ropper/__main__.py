@@ -31,7 +31,7 @@ import sys
 import re
 
 def main():
-    if re.search('__main__.pyc?$', sys.argv[0]):
+    if re.search(r'__main__.pyc?$', sys.argv[0]):
         sys.argv[0] = 'python -m ropper'
     ropper.start(sys.argv[1:])
 

@@ -154,7 +154,7 @@ class RopChainX86_64(RopChain):
             if '[' in line:
                 return True
             if dontModify:
-                m = match('[a-z]+ (e?[abcds][ixlh]),?.*', line)
+                m = match(r'[a-z]+ (e?[abcds][ixlh]),?.*', line)
                 if m and m.group(1) in dontModify:
                     return True
 
@@ -166,7 +166,7 @@ class RopChainX86_64(RopChain):
         regs = []
         for idx in range(1,len(gadget.lines)):
             line = gadget.lines[idx][1]
-            matched = match('^pop (...)$', line)
+            matched = match(r'^pop (...)$', line)
             if matched:
                 regs.append(matched.group(1))
         return regs
@@ -769,7 +769,7 @@ class RopChainMprotectX86_64(RopChainX86_64):
             return None
 
     def __extract(self, param):
-        if not match('0x[0-9a-fA-F]{1,16},0x[0-9a-fA-F]+', param) or not match('0x[0-9a-fA-F]{1,16},[0-9]+', param):
+        if not match(r'0x[0-9a-fA-F]{1,16},0x[0-9a-fA-F]+', param) or not match(r'0x[0-9a-fA-F]{1,16},[0-9]+', param):
             raise RopChainError('Parameter have to have the following format: <hexnumber>,<hexnumber> or <hexnumber>,<number>')
 
         split = param.split(',')
@@ -787,10 +787,10 @@ class RopChainMprotectX86_64(RopChainX86_64):
         if not size:
             raise RopChainError('Missing parameter: size')
 
-        if not match('0x[0-9a-fA-F]{1,8}', address):
+        if not match(r'0x[0-9a-fA-F]{1,8}', address):
             raise RopChainError('Parameter address have to have the following format: <hexnumber>')
 
-        if not match('0x[0-9a-fA-F]+', size):
+        if not match(r'0x[0-9a-fA-F]+', size):
             raise RopChainError('Parameter size have to have the following format: <hexnumber>')
 
         address = int(address, 16)

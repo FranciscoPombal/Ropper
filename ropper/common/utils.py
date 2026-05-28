@@ -41,7 +41,7 @@ def getFileNameFromPath(path):
     return name
 
 def isHex(num):
-    return re.match('^0x[0-9A-Fa-f]+$', num) != None
+    return re.match(r'^0x[0-9A-Fa-f]+$', num) != None
 
 
 def toHex(number, length=4):

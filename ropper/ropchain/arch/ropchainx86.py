@@ -161,7 +161,7 @@ class RopChainX86(RopChain):
             if '[' in line:
                 return True
             if dontModify:
-                m = match('[a-z]+ (e?[abcds][ixlh]),?.*', line)
+                m = match(r'[a-z]+ (e?[abcds][ixlh]),?.*', line)
                 if m and m.group(1) in dontModify:
                     return True
 
@@ -173,7 +173,7 @@ class RopChainX86(RopChain):
         regs = []
         for idx in range(1,len(gadget.lines)):
             line = gadget.lines[idx][1]
-            matched = match('^pop (...)$', line)
+            matched = match(r'^pop (...)$', line)
             if matched:
                 regs.append(matched.group(1))
         return regs
@@ -790,10 +790,10 @@ class RopChainX86Mprotect(RopChainX86):
         if not size:
             raise RopChainError('Missing parameter: size')
 
-        if not match('0x[0-9a-fA-F]{1,8}', address):
+        if not match(r'0x[0-9a-fA-F]{1,8}', address):
             raise RopChainError('Parameter address have to have the following format: <hexnumber>')
 
-        if not match('0x[0-9a-fA-F]+', size):
+        if not match(r'0x[0-9a-fA-F]+', size):
             raise RopChainError('Parameter size have to have the following format: <hexnumber>')
 
         address = int(address, 16)
@@ -889,7 +889,7 @@ class RopChainX86VirtualProtect(RopChainX86):
             return None
 
     def __extract(self, param):
-        if (not match('0x[0-9a-fA-F]{1,8},0x[0-9a-fA-F]+', param)) and (not match('0x[0-9a-fA-F]+', param)):
+        if (not match(r'0x[0-9a-fA-F]{1,8},0x[0-9a-fA-F]+', param)) and (not match(r'0x[0-9a-fA-F]+', param)):
             raise RopChainError('Parameter have to have the following format: <hexnumber>')
 
         return (None, int(param, 16))
@@ -930,7 +930,7 @@ class RopChainX86VirtualProtect(RopChainX86):
                 raise RopChainError('No IAT-Entry for VirtualProtect found and no address is given')
         else:
             if address:
-                if not match('0x[0-9a-fA-F]{1,8}', address):
+                if not match(r'0x[0-9a-fA-F]{1,8}', address):
                     raise RopChainError('Parameter address have to have the following format: <hexnumber>')
                 address = int(address, 16)
             given = True
