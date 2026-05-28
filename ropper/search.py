@@ -229,8 +229,8 @@ class Searcherx86(Searcher):
 
     def prepareFilter(self, filter):
         filter = super(Searcherx86,self).prepareFilter(filter)
-        if not re.search('. ptr \\[', filter,  re.IGNORECASE):
-            filter = filter.replace('\\[', '.{4,6} ptr \\[')
+        if "ptr [" not in filter.lower():
+            filter = filter.replace("[", r".{4,6} ptr [")
         return filter
 
 class SearcherARM(Searcher):
